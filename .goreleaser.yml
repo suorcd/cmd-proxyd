@@ -1,0 +1,60 @@
+# GoReleaser config for cmd-proxyd.
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: cmd-proxyd
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    main: ./cmd/cmd-proxyd
+    binary: cmd-proxyd
+    ldflags:
+      - -s -w
+
+archives:
+  - id: cmd-proxyd
+    ids: [cmd-proxyd]
+    formats: ['tar.gz']
+    name_template: >-
+      cmd-proxyd_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+
+checksum:
+  name_template: 'checksums.txt'
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^ci:'
+
+release:
+  prerelease: auto
+  draft: false
+  header: |
+    ## cmd-proxyd {{ .Tag }}
+
+    Approval-gated command proxy daemon.
+
+    Read SECURITY.md before you deploy it. Run it only on a
+    private mesh or LAN. Never put it on the open web.
+
+    The current alpha adapter speaks MCP and uses the OpenBao
+    approval plugin as its first optional provider.
+  footer: |
+    {{- if .PreviousTag }}
+    **Full Changelog**: https://github.com/suorcd/cmd-proxyd/compare/{{ .PreviousTag }}...{{ .Tag }}
+    {{- end }}
