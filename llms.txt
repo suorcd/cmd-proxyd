@@ -1,0 +1,16 @@
+# cmd-proxyd
+
+> Approval-gated command proxy daemon. The current alpha adapter speaks MCP and uses the OpenBao plugin as an optional first provider. The target core is provider-neutral, with one-shot minions and bounded output.
+
+## Core docs
+
+- [LLM wiki index](docs/llm-wiki/README.md): compact project context for LLM agents.
+- [Architecture](docs/llm-wiki/architecture.md): current components, target provider model, minion lifecycle, and code map.
+- [Diagrams](docs/llm-wiki/diagrams.md): Mermaid JS MCP adapter and planned cmd-proxyd flows.
+- [SECURITY.md](SECURITY.md): threat model, design limits, and reporting policy.
+- [AGENTS.md](AGENTS.md): code, test, language, and GitHub rules.
+
+## Repository docs
+
+- [README](README.md): project status, layout, and build steps.
+- [Deployment](deploy/README.md): config, MCP tools, image, and minion notes.

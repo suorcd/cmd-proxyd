@@ -8,6 +8,7 @@ It returns bounded output and audit records.
 The agent never sees a token or credential.
 
 Read [SECURITY.md](SECURITY.md) before you deploy it.
+Read the [LLM wiki](docs/llm-wiki/README.md) for compact project context.
 
 Run `cmd-proxyd` only on a private mesh or LAN.
 Never put it on the open web.
@@ -35,6 +36,7 @@ The master runs one one-shot `cmd-proxyd-minion` Job for each command.
 | Path | Responsibility |
 | --- | --- |
 | `cmd/cmd-proxyd/` | Master daemon, current MCP adapter, tests. |
+| `docs/llm-wiki/` | Compact architecture and diagram context. |
 | `deploy/k3s/cmd-proxyd.yaml` | Example Deployment, Service, and NetworkPolicy. |
 | `deploy/k3s/minion/` | Example RBAC, NetworkPolicy, and Job template. |
 | `deploy/README.md` | Deployment, config, image, and minion notes. |
